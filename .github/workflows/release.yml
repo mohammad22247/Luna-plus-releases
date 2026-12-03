@@ -1,0 +1,18 @@
+name: Publish release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create GitHub release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          name: لونا پلاس ${{ github.ref_name }}
+          body_path: notes/${{ github.ref_name }}.md
+          files: LunaPlus-*.apk
+          make_latest: true
